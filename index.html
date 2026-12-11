@@ -125,7 +125,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
 <div class="stats">
 <div class="stat"><strong id="unique-song-total">—</strong><small>Unique songs</small></div>
 <div class="stat"><strong>2024</strong><small>First entry</small></div>
-<div class="stat"><strong>2026</strong><small>Latest year</small></div>
+<div class="stat"><strong id="latest-year">—</strong><small>Latest year</small></div>
 </div>
 </section>
 <section id="catalogue">
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
 <div class="recent-list" id="recent-list"></div>
 </section>
 <section id="timeline">
-<div class="section-head"><h2>Discography timeline</h2><p>2024 — 2026</p></div>
+<div class="section-head"><h2>Discography timeline</h2><p id="timeline-year-range">—</p></div>
 <div class="map-years" id="discography-map"></div>
 <div class="timeline" id="timeline-list"></div>
 </section>
@@ -253,7 +253,8 @@ const entries = [
 {date:"3.10.26",title:"DEFENESTRATiON (Instrumentals)",artist:"KiD",type:"A",links:{"BandLab": "https://www.bandlab.com/thekidsweird/albums/8518ac78-0bc1-f111-bf5b-0022484af400"}},
 {date:"9.10.26",title:"No Flowers (Feat. KiD)",artist:"boredomboy*",type:"F",producer:"boredomboy*",links:{"Apple Music": "https://music.apple.com/gb/album/no-flowers-feat-kid/6818454721?i=6818454787&ls", "Spotify": "https://open.spotify.com/album/3CVGzSuQuhMe20U77W9UTy"}},
 {date:"14.10.26",title:"My_Trademark (feat. KiD, Voor Beta, Direct, Solace, Riverlay, Sethoronni & Giwol)",artist:"Pegasus Records",type:"F",producer:"Unknown",links:{"BandLab": "https://www.bandlab.com/post/82eea2e9-ebef-4445-9d1a-908dbf02d49d"}},
-{date:"20.11.26",title:"Bring Me In",artist:"UNKN0WN",type:"P",producer:"KiD",links:{"YouTube": "https://youtu.be/jqPicuGhsEk"}}
+{date:"20.11.26",title:"Bring Me In",artist:"UNKN0WN",type:"P",producer:"KiD",links:{"YouTube": "https://youtu.be/jqPicuGhsEk"}},
+{date:"14.01.27",title:"How We Do It (Feat. KiD)",artist:"Supreme Assassin",type:"F",producer:"KiD"}
 ];
 const label={F:"FEATURE",P:"I PRODUCED",MS:"MY SHIT",M:"MIXTAPE",A:"ALBUM",S:"SONG ON ALBUM"};
 // Treat case/punctuation and featured-artist suffix differences as the same song title.
@@ -449,6 +450,8 @@ search.addEventListener('input',render);
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter.active')?.classList.remove('active');btn.classList.add('active');active=btn.dataset.filter;render()}));
 const years=[...new Set(entries.map(yearOf))].filter(y=>y!=='Unknown').sort();
 const yearWrap=document.getElementById('year-filters');
+document.getElementById('latest-year').textContent=years.at(-1)||'—';
+document.getElementById('timeline-year-range').textContent=years.length?years[0]+' — '+years.at(-1):'—';
 ['ALL',...years].forEach(y=>{const b=document.createElement('button');b.className='year-btn'+(y==='ALL'?' active':'');b.textContent=y==='ALL'?'ALL YEARS':y;b.onclick=()=>{yearWrap.querySelector('.active')?.classList.remove('active');b.classList.add('active');activeYear=y;render()};yearWrap.append(b)});
 const allSongEntries=()=>{
  const songs=[];
