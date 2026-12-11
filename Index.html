@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/webp" href="favicon.webp">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#151515">
@@ -58,7 +59,55 @@ details.project summary::-webkit-details-marker{display:none}
 .note{font:11px 'DM Mono',monospace;color:var(--muted);line-height:1.6;margin:20px 0 60px}
 footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify-content:space-between;gap:20px;font:10px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
 .red{color:var(--red)}
-@media(max-width:700px){.nav{gap:12px}.nav a{font-size:10px}.stamp{width:92px;height:92px;top:35px;right:0;font-size:12px}.hero{padding-top:65px}.hero-copy{max-width:75%}.entry{grid-template-columns:64px 1fr;gap:10px}.tags{grid-column:2;justify-content:flex-start}.project summary:after{display:none}.tracklist{padding:0 12px 18px 76px;grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{max-width:none}.stat{padding:12px}.stat strong{font-size:28px}}
+.extra-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 30px}
+.extra-card{border:1px solid var(--line);padding:15px;background:rgba(238,230,211,.025)}
+.extra-card strong{display:block;font:30px Anton,sans-serif;color:var(--yellow)}
+.extra-card small{font:10px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.year-row{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.year-btn{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 12px;font:11px 'DM Mono',monospace;cursor:pointer}
+.year-btn.active,.year-btn:hover{background:var(--red);border-color:var(--red);color:var(--paper)}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.action-btn{border:1px solid var(--yellow);background:transparent;color:var(--yellow);padding:10px 13px;font:11px 'DM Mono',monospace;cursor:pointer}
+.action-btn:hover{background:var(--yellow);color:var(--ink)}
+.artist-link,.title-link{background:none;border:0;color:inherit;padding:0;text-align:left;cursor:pointer;font:inherit}
+.artist-link{color:var(--muted);font-size:12px;margin-top:5px}
+.artist-link:hover,.title-link:hover{color:var(--yellow);text-decoration:underline}
+.detail-panel{display:none;border:1px solid var(--red);padding:18px;margin:18px 0;background:#1d1b18}
+.detail-panel.visible{display:block}
+.detail-panel.kid-profile{background:linear-gradient(135deg,#211d17,#171614);border:2px solid var(--yellow);padding:22px}
+.detail-panel.kid-profile .detail-top h2{color:var(--yellow);font-size:30px;letter-spacing:1px}
+.detail-panel.kid-profile .profile-tag{font:10px 'DM Mono',monospace;letter-spacing:2px;color:var(--red);margin:0 0 8px}
+.detail-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.detail-close{border:1px solid var(--line);background:none;color:var(--paper);padding:5px 9px;cursor:pointer}
+
+.release-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.release-links a{display:inline-block;border:1px solid var(--yellow);color:var(--yellow);padding:8px 11px;text-decoration:none;font:10px 'DM Mono',monospace;text-transform:uppercase}
+.release-links a:hover{background:var(--yellow);color:var(--ink)}
+.detail-meta{color:var(--muted);font:11px 'DM Mono',monospace;line-height:1.8;margin:12px 0}
+.detail-tracks{columns:2;font-size:12px;line-height:1.9;color:#c5baa5}
+.timeline{border-left:1px solid var(--red);margin:22px 0 35px 8px;padding-left:22px}
+.timeline-year{font:22px Anton,sans-serif;color:var(--yellow);margin:18px 0 8px}
+.timeline-item{font-size:12px;color:#c5baa5;padding:5px 0}
+.timeline-item b{color:var(--paper)}
+.recent-list{border-top:1px solid var(--line)}
+.recent-item{display:flex;justify-content:space-between;gap:14px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:12px}
+.recent-item span:last-child{color:var(--muted);font:10px 'DM Mono',monospace}
+.network-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:9px;margin:18px 0 34px}
+.network-card{border:1px solid var(--line);background:rgba(238,230,211,.025);padding:13px;text-align:left;color:var(--paper);cursor:pointer;min-width:0}
+.network-card:hover{border-color:var(--yellow);background:rgba(242,201,76,.07)}
+.network-card strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.network-card small{display:block;color:var(--muted);font:10px 'DM Mono',monospace;margin-top:7px;text-transform:uppercase}
+.rank-list{display:grid;gap:8px;margin:18px 0 35px}
+.rank-row{display:grid;grid-template-columns:32px minmax(100px,190px) 1fr 35px;gap:10px;align-items:center;font:11px 'DM Mono',monospace}
+.rank-num{color:var(--red)}.rank-name{overflow-wrap:anywhere}.rank-track{height:10px;background:#302c25;border:1px solid var(--line)}
+.rank-fill{height:100%;background:var(--yellow)}.rank-count{text-align:right;color:var(--muted)}
+.map-years{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:18px 0 35px}
+.map-year{border:1px solid var(--line);padding:13px;background:rgba(238,230,211,.025);cursor:pointer;color:var(--paper);text-align:left}
+.map-year:hover{border-color:var(--red)}.map-year strong{font:26px Anton,sans-serif;color:var(--yellow);display:block}
+.map-year small{font:10px 'DM Mono',monospace;color:var(--muted)}
+.map-bar{height:5px;background:#302c25;margin-top:12px}.map-bar span{display:block;height:100%;background:var(--red)}
+
+@media(max-width:700px){.extra-grid{grid-template-columns:repeat(2,1fr)}.detail-tracks{columns:1}.recent-item{flex-direction:column;gap:4px}.nav{gap:12px}.nav a{font-size:10px}.stamp{width:92px;height:92px;top:35px;right:0;font-size:12px}.hero{padding-top:65px}.hero-copy{max-width:75%}.entry{grid-template-columns:64px 1fr;gap:10px}.tags{grid-column:2;justify-content:flex-start}.project summary:after{display:none}.tracklist{padding:0 12px 18px 76px;grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.stats{max-width:none}.stat{padding:12px}.stat strong{font-size:28px}}
 @media(max-width:420px){.wrap{width:calc(100% - 24px)}.nav{gap:8px}.brand{font-size:25px}.hero-copy{max-width:100%;padding-right:5px}.stamp{opacity:.22}.stat small{font-size:8px}}
 </style>
 </head>
@@ -66,7 +115,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
 <div class="wrap">
 <header class="topbar">
 <a class="brand" href="#">KiD.</a>
-<nav class="nav"><a href="#catalogue">Catalogue</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+<nav class="nav"><a href="#catalogue">Catalogue</a><a href="#credits">Credits</a><a href="#timeline">Timeline</a><a href="#about">About</a></nav>
 </header>
 <section class="hero">
 <div class="kicker">Independent artist · producer · collaborator</div>
@@ -74,7 +123,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
 <p class="hero-copy">A running record of the music KiD has made, produced and appeared on. From the early collaborations in 2024 to the latest releases.</p>
 <div class="stamp">THE<br>KiD<br>ARCHiVE</div>
 <div class="stats">
-<div class="stat"><strong>48</strong><small>Documented credits</small></div>
+<div class="stat"><strong id="unique-song-total">—</strong><small>Unique songs</small></div>
 <div class="stat"><strong>2024</strong><small>First entry</small></div>
 <div class="stat"><strong>2026</strong><small>Latest year</small></div>
 </div>
@@ -85,14 +134,38 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
 <input id="search" type="search" placeholder="Search titles, artists or credits…" aria-label="Search catalogue">
 <div class="filters" id="filters">
 <button class="filter active" data-filter="ALL">ALL</button>
-<button class="filter" data-filter="MS">MY SONGS</button>
-<button class="filter" data-filter="P">PRODUCED</button>
+<button class="filter" data-filter="MS">MY SHIT</button>
+<button class="filter" data-filter="P">I PRODUCED</button>
 <button class="filter" data-filter="F">FEATURES</button>
 <button class="filter" data-filter="PROJECT">PROJECTS</button>
+<button class="filter" data-filter="S">SONGS ON ALBUM</button>
+
 </div>
+<div class="year-row" id="year-filters"></div>
+<div class="action-row"><button class="action-btn" id="random-entry">↗ RANDOM ENTRY</button><button class="action-btn" id="show-recent">RECENTLY ADDED</button></div>
+<div class="detail-panel" id="detail-panel" aria-live="polite"></div>
 </div>
 <div class="catalogue" id="catalogue-list"></div>
-<p class="note">* Dates are shown as supplied. Where two dates were listed, both are retained. Album and mixtape tracklists expand when selected.</p>
+<p class="note">F = Feature · P = I Produced · M = Mixtape · A = Album · MS = My Shit · S = Song on album. Production credits are shown wherever supplied.</p>
+</section>
+<section id="credits">
+<div class="section-head"><h2>Credit breakdown</h2><p>THE WORK SO FAR</p></div>
+<div class="extra-grid" id="credit-breakdown"></div>
+<div class="section-head"><h2>Artist index</h2><p>COLLABORATORS & CLIENTS</p></div>
+<div class="filters" id="artist-index"></div>
+<div class="section-head"><h2>Collaboration network</h2><p>ARTISTS CONNECTED TO KiD</p></div>
+<div class="network-grid" id="collaboration-network"></div>
+<div class="section-head"><h2>Producer rankings</h2><p>PRODUCERS ACROSS THE CATALOGUE</p></div>
+<div class="rank-list" id="producer-rankings"></div>
+<div class="section-head"><h2>Production discography</h2><p>EVERY PRODUCTION CREDIT</p></div>
+<div class="catalogue" id="production-list"></div>
+<div class="section-head"><h2>Recently added</h2><p>LATEST CATALOGUE ENTRIES</p></div>
+<div class="recent-list" id="recent-list"></div>
+</section>
+<section id="timeline">
+<div class="section-head"><h2>Discography timeline</h2><p>2024 — 2026</p></div>
+<div class="map-years" id="discography-map"></div>
+<div class="timeline" id="timeline-list"></div>
 </section>
 <section id="projects">
 <div class="section-head"><h2>Project files</h2><p>KiD RELEASES</p></div>
@@ -102,79 +175,385 @@ footer{border-top:1px solid var(--line);padding:25px 0 40px;display:flex;justify
 <div class="section-head"><h2>About this archive</h2></div>
 <p class="hero-copy">An independent catalogue documenting KiD's work across solo releases, features, production and project appearances. Built as an archive, not a playlist.</p>
 </section>
-<footer><span>KiD. — THE ARCHiVE</span><span>EST. 2024 · <span class="red">WEIRD RECORDS</span></span></footer>
+<footer><span>KiD. — THE ARCHiVE</span><a class="red" href="label.html" style="text-decoration:none">©Weird Records 2026</a></footer>
 </div>
 <script>
 const entries = [
-{date:"08.09.24",title:"Let Me Cook",artist:"Eddie",type:"F"},
-{date:"09.09.24",title:"THE CHRONIC",artist:"Goku Th3 Shakra K.Y.N.G",type:"P"},
-{date:"12.09.24",title:"White Mouse",artist:"Goku Th3 Shakra K.Y.N.G",type:"P"},
-{date:"14.09.24",title:"Supersonic Speed",artist:"KiD & Eddie",type:"MS"},
-{date:"17.09.24",title:"Golden Gates",artist:"Goku Th3 Shakra K.Y.N.G",type:"F"},
-{date:"08.10.24",title:"Crazy",artist:"Goku Th3 Shakra K.Y.N.G",type:"P"},
-{date:"27.12.24",title:"REPRESENTATION",artist:"89xgoat",type:"F"},
-{date:"11.02.25",title:"I just want you (Feat. Eddie)",artist:"KiD",type:"MS"},
-{date:"02.03.25",title:"SHADY X JEEZY X NAS",artist:"Mozart Syndrome",type:"F"},
-{date:"15.04.25",title:"This Shit",artist:"KiD",type:"MS"},
-{date:"26.05.25",title:"Trust The Process",artist:"Eddie",type:"F"},
-{date:"20.06.25",title:"JOY WITHIN YOU (Feat. Eddie)",artist:"KiD",type:"MS"},
-{date:"19.07.25",title:"Stepping With God",artist:"Eddie",type:"F"},
-{date:"23.07.25",title:"Don't Luv/WDYLM",artist:"Eddie",type:"F"},
-{date:"27.08.25",title:"COME BACK",artist:"KiD",type:"MS"},
-{date:"01.09.25",title:"KiD",artist:"KiD",type:"M",tracks:["Public Service Announcement 2025 [Skit]","Straight Rappin'","COME BACK","INTERLUDE","JOY WITHIN YOU (Feat. Eddie)","Bitch [Skit]","She's a devil","This Shit","Outro"]},
-{date:"16.09.25",title:"The Oracle",artist:"Goku Th3 Shakra K.Y.N.G",type:"P"},
-{date:"28.09.25",title:"KiD [EXPANDED EDITION]",artist:"KiD",type:"M",tracks:["Public Service Announcement 2025 [Skit]","Straight Rappin'","COME BACK","INTERLUDE","JOY WITHIN YOU (Feat. Eddie)","Bitch [Skit]","She's a devil","This Shit","I Just Want You (Feat. Eddie)","Spell (24') [2026 remaster]","Straight Rappin' [Trap Remix]","I Just Want You (Instrumental) [Bonus]","Spell (Instrumental 2026 remaster) [Bonus]","Straight Rappin' [Trap Remix Instrumental] [Bonus]","Outro"]},
-{date:"01.11.25",title:"KiD (Instrumentals)",artist:"KiD",type:"M"},
-{date:"06.12.25",title:"BLOW/RAP NAME",artist:"KiD",type:"MS"},
-{date:"22.02.26",title:"Forever Young",artist:"Yenchez",type:"F"},
-{date:"08.03.26",title:"Old School (Holl-a-back time)",artist:"KiD",type:"MS"},
-{date:"18.04.26",title:"Sociopath",artist:"Kt007",type:"F"},
-{date:"08.06.26",title:"99 Raps",artist:"Prince",type:"F"},
-{date:"11.06.26",title:"Old School (WC26 Stadium Remix)",artist:"KiD",type:"MS"},
-{date:"18.07.26",title:"Serious Effect",artist:"Yenchez",type:"F"},
-{date:"23.07.26",title:"Clap Your Hands",artist:"Prince",type:"P"},
-{date:"16.08.26",title:"Hell Come Down",artist:"Supreme Assassin",type:"F"},
-{date:"31.08.26 / 01.09.26",title:"COMiNG FOR YOUR SPOT",artist:"KiD",type:"MS"},
-{date:"14.09.26 / 15.09.26",title:"FAST NOW (Feat. boredomboy* & Sona)",artist:"KiD",type:"MS"},
-{date:"02.10.26 / 03.10.26",title:"DEFENESTRATiON",artist:"KiD",type:"A",tracks:["iNTRO (Skit) — KiD & KT007","CAN'T FiND SHiT (Like Me)","COMiNG FOR YOUR SPOT","CALL (Skit)","OLD SCHOOL (Album Version)","FAST NOW (Feat. boredomboy* & Sona)","iNTERLUDE","DEViL iN FLESH","HEiR TO THE THRONE","LET THE WiND BLOW (Feat. K. Kofi)","G.i.M.P (Skit)","TiME TO THiNK","OUTRO"]},
-{date:"03.10.26",title:"DEFENESTRATiON (Instrumentals)",artist:"KiD",type:"A"},
-{date:"09.10.26",title:"No Flowers",artist:"boredomboy*",type:"F"},
-{date:"14.10.26",title:"My_Trademark",artist:"Pegasus Records",type:"F"},
-{date:"20.11.26",title:"Bring Me In",artist:"UNKN0WN",type:"P",upcoming:true}
+{date:"08.09.24",title:"Let Me Cook (Feat. KiD)",artist:"Eddie",type:"F",producer:"KiD & Eddie",links:{"BandLab": "https://www.bandlab.com/post/f973ce1b-136e-ef11-bdfd-000d3a980db3"}},
+{date:"09.09.24",title:"THE CHRONIC",artist:"Goku Th3 Shakra K.Y.N.G",type:"P",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/29ffee35-cc6e-ef11-bdfd-000d3a980db3"}},
+{date:"12.09.24",title:"White Mouse",artist:"Goku Th3 Shakra K.Y.N.G",type:"P",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/e242870e-5071-ef11-bdfd-000d3a980db3"}},
+{date:"14.09.24",title:"Supersonic Speed",artist:"KiD & Eddie",type:"MS",producer:"Eddie",links:{"BandLab": "https://www.bandlab.com/post/724375b5-e672-ef11-bdfd-000d3a96c7c8"}},
+{date:"17.09.24",title:"Golden Gates",artist:"Goku Th3 Shakra K.Y.N.G",type:"F",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/6c2706bc-8b74-ef11-bdfd-000d3a96c7c8"}},
+{date:"08.10.24",title:"Crazy",artist:"Goku Th3 Shakra K.Y.N.G",type:"P",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/revisions/fd748673-6fdd-ef11-88f6-6045bd3473c0?sharedKey=wJV_tIB_K06-TujMFG1n2Q"}},
+{date:"27.12.24",title:"REPRESENTATION (Feat. KiD)",artist:"89xgoat",type:"F",producer:"Unknown",links:{"BandLab": "https://www.bandlab.com/post/87a95c9e-4cc4-ef11-88cd-6045bd345b20"}},
+{date:"11.02.25",title:"I just want you (Feat. Eddie)",artist:"KiD",type:"MS",producer:"Eddie & KiD",links:{"BandLab": "https://www.bandlab.com/post/f24d614f-d2e7-ef11-88f6-6045bd3473c0"}},
+{date:"02.03.25",title:"SHADY X JEEZY X NAS (Feat. KiD)",artist:"Mozart Syndrome",type:"F",producer:"Mozart Syndrome",links:{"BandLab": "https://www.bandlab.com/post/970648ea-b6f7-ef11-90c9-00224848fea7"}},
+{date:"15.04.25",title:"This Shit",artist:"KiD",type:"MS",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/86529711-471a-f011-aaa7-0022484892d6"}},
+{date:"26.05.25",title:"Trust The Process (Feat. KiD)",artist:"Eddie",type:"F",producer:"Burnymadeity (YT)",links:{"BandLab": "https://www.bandlab.com/post/11882b78-7d3a-f011-a5f1-6045bd2f3017"}},
+{date:"20.06.25",title:"JOY WITHIN YOU (Feat. Eddie)",artist:"KiD",type:"MS",producer:"olzoo (YT) & KiD",links:{"BandLab": "https://www.bandlab.com/post/e9df9b84-1c4e-f011-8f7d-6045bd381261"}},
+{date:"19.07.25",title:"Stepping With God (Feat. KiD)",artist:"Eddie",type:"F",producer:"RJ pasin (YT)",links:{"BandLab": "https://www.bandlab.com/post/57faa1aa-d64c-f011-8f7d-6045bd381261"}},
+{date:"23.07.25",title:"Don't Luv/WDYLM (Feat. KiD)",artist:"Eddie",type:"F",producer:"Bounce kid (YT)",links:{"BandLab": "https://www.bandlab.com/post/111ab2d6-7c50-f011-8f7d-6045bd381261"}},
+{date:"27.08.25",title:"COME BACK",artist:"KiD",type:"MS",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/d22314f8-6983-f011-b480-6045bd35f0e2", "SoundCloud": "https://soundcloud.com/thekidiswired/come-back-3", "YouTube": "https://youtu.be/7Fv8wnOxnvQ"}},
+{date:"01.09.25",title:"KiD",artist:"KiD",type:"M",links:{"BandLab": "https://www.bandlab.com/thekidsweird/albums/dd6c2f40-862b-f011-8b3d-000d3a930edb", "SoundCloud": "https://soundcloud.com/thekidiswired/sets/kid"},tracks:[
+{title:"Public Service Announcement 2025 [Skit]",type:"S",producer:"KiD"},
+{title:"Straight Rappin'",type:"S",producer:"KiD"},
+{title:"COME BACK",type:"S",producer:"KiD"},
+{title:"INTERLUDE",type:"S",producer:"KiD"},
+{title:"JOY WITHIN YOU (Feat. Eddie)",type:"S"},
+{title:"Bitch [Skit]",type:"S",producer:"KiD"},
+{title:"She's a devil",type:"S",producer:"KiD"},
+{title:"This Shit",type:"S",producer:"KiD"},
+{title:"Outro",type:"S",producer:"KiD"}
+]},
+{date:"16.09.25",title:"The Oracle",artist:"Goku Th3 Shakra K.Y.N.G",type:"P",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/a32d1d8d-e49e-ef11-8474-6045bd375453"}},
+{date:"28.09.25",title:"KiD [EXPANDED EDITION]",artist:"KiD",type:"M",links:{"BandLab": "https://www.bandlab.com/thekidsweird/albums/76b5407a-73e9-f011-8195-0022484794d6"},tracks:[
+{title:"Public Service Announcement 2025 [Skit]",type:"S",producer:"KiD"},
+{title:"Straight Rappin'",type:"S",producer:"KiD"},
+{title:"COME BACK",type:"S",producer:"KiD"},
+{title:"INTERLUDE",type:"S",producer:"KiD"},
+{title:"JOY WITHIN YOU (Feat. Eddie)",type:"S"},
+{title:"Bitch [Skit]",type:"S",producer:"KiD"},
+{title:"She's a devil",type:"S",producer:"KiD"},
+{title:"This Shit",type:"S",producer:"KiD"},
+{title:"I Just Want You (Feat. Eddie)",type:"S"},
+{title:"Spell (24') [2026 remaster]",type:"S",producer:"KiD"},
+{title:"Straight Rappin' [Trap Remix]",type:"S",producer:"KiD"},
+{title:"I Just Want you (Instrumental) [Bonus]",type:"S"},
+{title:"Spell (Instrumental 2026 remaster) [Bonus]",type:"S"},
+{title:"Straight Rappin' [Trap Remix Instrumental] (Bonus)",type:"S",producer:"KiD"},
+{title:"Outro",type:"S",producer:"KiD"}
+]},
+{date:"01.11.25",title:"KiD (Instrumentals)",artist:"KiD",type:"M",links:{"BandLab": "https://www.bandlab.com/thekidsweird/albums/960f2247-20b7-f011-8194-002248479f57"}},
+{date:"06.12.25",title:"BLOW/RAP NAME",artist:"KiD",type:"MS",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/4b1db6b7-36d2-f011-819b-6045bd3096b1", "YouTube": "https://youtu.be/v7Eg6N2FrK8"}},
+{date:"22.02.26",title:"Forever Young (Feat. KiD)",artist:"Yenchez",type:"F",producer:"Unknown",links:{"BandLab": "https://www.bandlab.com/post/d31c1c6b-a491-4564-90d7-e8cb098dd171"}},
+{date:"08.03.26",title:"Old School (Holl-a-back time)",artist:"KiD",type:"MS",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/2c20873d-f5c7-4837-bf43-8d3574b3fe03", "SoundCloud": "https://soundcloud.com/thekidiswired/sets/old-school-holl-a-back", "YouTube": "https://youtu.be/LcgEXbKZ1ng"}},
+{date:"18.04.26",title:"Sociopath (Remix) (Feat. KiD)",artist:"Kt007",type:"F",producer:"Dr. Dre",links:{"BandLab": "https://www.bandlab.com/post/9a12af7d-703a-4696-876a-deaee51cb08b"}},
+{date:"08.06.26",title:"99 Raps (Feat. Supreme Assassin & KiD)",artist:"Prince",type:"F",producer:"Timberland",links:{"BandLab": "https://www.bandlab.com/revisions/d90402ce-47a4-44e6-b5fc-74001ab139a8?sharedKey=MC4fcydDnU-zc-1MCmhDcQ"}},
+{date:"11.06.26",title:"Old School (WC26 Stadium Remix)",artist:"KiD",type:"MS",producer:"KiD",links:{"BandLab": "https://www.bandlab.com/post/83d08503-b9c6-469e-8734-e9ea0c5cffa9", "YouTube": "https://youtu.be/TzKTevNlpG0", "SoundCloud": "https://soundcloud.com/thekidiswired/old-school-wc26-stadium-remix"}},
+{date:"18.07.26",title:"Serious Effect (Feat. KiD)",artist:"Yenchez",type:"F",producer:"Unknown",links:{"BandLab": "https://www.bandlab.com/post/637ad3cd-e220-4e0b-88e4-84fa1de4e80c"}},
+{date:"23.07.26",title:"Clap Your Hands",artist:"Prince",type:"P",producer:"KiD",links:{"YouTube": "https://youtu.be/8F-DhE8ALJI"}},
+{date:"16.08.26",title:"Hell Come Down (Feat. KiD & Prince)",artist:"Supreme Assassin",type:"F",producer:"DJ whoo kid",links:{"YouTube": "https://youtu.be/c5wuwXoMT9c", "BandLab": "https://www.bandlab.com/post/de2d7db1f9ce4e2b83aba7c4928769eb_c15a9b16404f4c54a3c6b163e5cd9b60"}},
+{date:"1.9.26 / 31.8.26",title:"COMiNG FOR YOUR SPOT",artist:"KiD",type:"MS",producer:"KiD & Eddie",links:{"DistroKid": "https://distrokid.com/hyperfollow/kid75/coming-for-your-spot?ref=release"}},
+{date:"15.9.26 / 14.9.26",title:"FAST NOW (Feat. boredomboy* & Sona)",artist:"KiD",type:"MS",producer:"KiD",links:{"DistroKid": "https://distrokid.com/hyperfollow/kid75/fast-now-feat-boredomboy?ref=release", "BandLab": "https://www.bandlab.com/thekidsweird/albums/71d6fe7a-6fad-f111-a6a7-002248449175", "YouTube": "https://youtube.com/playlist?list=OLAK5uy_lw7VZ24hNIndodQQ2JTqYhx8tI3e3GFGU", "SoundCloud": "https://soundcloud.com/thekidiswired/sets/coming-for-your-spot-single"}},
+{date:"3.10.26 / 2.10.26",title:"DEFENESTRATiON",artist:"KiD",type:"A",links:{"BandLab": "https://www.bandlab.com/thekidsweird/albums/6f857c29-15cf-f011-8195-6045bd30a4b0", "SoundCloud": "https://soundcloud.com/thekidiswired/sets/defenestration"},tracks:[
+{title:"iNTRO (Skit)",artist:"KiD & KT007",type:"S",producer:"KiD"},
+{title:"CAN'T FiND SHiT (Like Me)",type:"S",producer:"KiD"},
+{title:"COMiNG FOR YOUR SPOT",type:"S",producer:"KiD & Eddie"},
+{title:"CALL (Skit)",type:"S",producer:"KiD"},
+{title:"OLD SCHOOL (Album Version)",type:"S",producer:"KiD"},
+{title:"FAST NOW (Feat. boredomboy* & Sona)",type:"S",producer:"KiD"},
+{title:"iNTERLUDE",type:"S",producer:"KiD"},
+{title:"DEViL iN FLESH",type:"S",producer:"KiD"},
+{title:"HEiR TO THE THRONE",type:"S",producer:"KiD"},
+{title:"LET THE WiND BLOW (Feat. K. Kofi)",type:"S",producer:"KiD & Eddie"},
+{title:"G.i.M.P (Skit)",type:"S",producer:"KiD"},
+{title:"TiME TO THiNK",type:"S",producer:"KiD"},
+{title:"OUTRO",type:"S",producer:"KiD"}
+]},
+{date:"3.10.26",title:"DEFENESTRATiON (Instrumentals)",artist:"KiD",type:"A",links:{"BandLab": "https://www.bandlab.com/thekidsweird/albums/8518ac78-0bc1-f111-bf5b-0022484af400"}},
+{date:"9.10.26",title:"No Flowers (Feat. KiD)",artist:"boredomboy*",type:"F",producer:"boredomboy*",links:{"Apple Music": "https://music.apple.com/gb/album/no-flowers-feat-kid/6818454721?i=6818454787&ls", "Spotify": "https://open.spotify.com/album/3CVGzSuQuhMe20U77W9UTy"}},
+{date:"14.10.26",title:"My_Trademark (feat. KiD, Voor Beta, Direct, Solace, Riverlay, Sethoronni & Giwol)",artist:"Pegasus Records",type:"F",producer:"Unknown",links:{"BandLab": "https://www.bandlab.com/post/82eea2e9-ebef-4445-9d1a-908dbf02d49d"}},
+{date:"20.11.26",title:"Bring Me In",artist:"UNKN0WN",type:"P",producer:"KiD",links:{"YouTube": "https://youtu.be/jqPicuGhsEk"}},
+{date:"14.01.27",title:"How We Do It (Feat. KiD)",artist:"Supreme Assassin",type:"F",producer:"KiD"}
 ];
-const label={F:"FEATURE",P:"PRODUCED",MS:"MY SONG",M:"MIXTAPE",A:"ALBUM"};
+const label={F:"FEATURE",P:"I PRODUCED",MS:"MY SHIT",M:"MIXTAPE",A:"ALBUM",S:"SONG ON ALBUM"};
+// Treat case/punctuation and featured-artist suffix differences as the same song title.
+const songKey=value=>String(value)
+ .replace(/\s*\((?:feat\.?|ft\.?)\s*[^)]*\)/ig,'')
+ .replace(/\s+(?:feat\.?|ft\.?)\s+.*$/ig,'')
+ .toLowerCase().replace(/[^a-z0-9]+/g,'');
+const uniqueSongs=items=>{
+ const seen=new Set();
+ return items.filter(e=>{
+  const key=songKey(e.title);
+  if(!key)return true;
+  if(seen.has(key))return false;
+  seen.add(key);return true;
+ });
+};
 const list=document.getElementById('catalogue-list');
 const search=document.getElementById('search');
-let active='ALL';
+let active='ALL', activeYear='ALL';
+const dateParts=e=>{
+ const m=String(e.date).match(/(\d{1,2})\.(\d{1,2})[.,](\d{2}|\d{4})/);
+ if(!m)return null;
+ let year=Number(m[3]);
+ if(year<100)year+=2000;
+ return {day:Number(m[1]),month:Number(m[2]),year};
+};
+const yearOf=e=>{const d=dateParts(e);return d?String(d.year):'Unknown'};
+const dateKey=e=>{const d=dateParts(e);return d?d.year*10000+d.month*100+d.day:0};
+function showDetail(e){
+ const panel=document.getElementById('detail-panel');
+ const tracks=e.tracks||[];
+ panel.innerHTML='';
+ const top=document.createElement('div');top.className='detail-top';
+ const heading=document.createElement('h2');heading.textContent=e.title;
+ const close=document.createElement('button');close.className='detail-close';close.textContent='CLOSE';close.onclick=()=>panel.classList.remove('visible');
+ top.append(heading,close);panel.append(top);
+ const meta=document.createElement('div');meta.className='detail-meta';
+ meta.textContent='DATE: '+e.date+'   /   ARTIST: '+e.artist+'   /   CREDIT: '+(label[e.type]||e.type)+(e.producer?'   /   PROD: '+e.producer:'');
+ panel.append(meta);
+ if(e.links&&Object.keys(e.links).length){
+  const links=document.createElement('div');links.className='release-links';
+  Object.entries(e.links).forEach(([platform,url])=>{
+   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='OPEN '+platform.toUpperCase();links.append(a);
+  });
+  panel.append(links);
+ }
+ if(tracks.length){
+  const sub=document.createElement('p');sub.textContent='PROJECT TRACKLIST';sub.className='kicker';panel.append(sub);
+  const ol=document.createElement('div');ol.className='detail-tracks';
+  tracks.forEach((track,i)=>{
+   const t=typeof track==='string'?{title:track}:track;
+   const line=document.createElement('div');
+   line.textContent=String(i+1).padStart(2,'0')+' / '+t.title+' ['+(label[t.type||'S']||'SONG ON ALBUM')+']'+(t.producer?' · prod. '+t.producer:'');
+   ol.append(line);
+  });
+  panel.append(ol);
+ }
+ panel.classList.add('visible');panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function canonicalArtistName(value){
+ const name=String(value||'').trim();
+ if(name.toLowerCase()==='kt007')return 'KT007';
+ return name;
+}
+function featuredArtists(text){
+ const found=[];
+ const re=/(?:feat\.?|ft\.?)\s+([^\)\]]+)/ig;
+ let m;
+ while((m=re.exec(text))!==null){
+  m[1].split(/\s*&\s*|\s*,\s*|\s+and\s+/i).forEach(part=>{
+   const name=canonicalArtistName(part.trim().replace(/[.]+$/,''));
+   if(name&&!found.some(x=>x.toLowerCase()===name.toLowerCase()))found.push(name);
+  });
+ }
+ return found;
+}
+function allFeaturedNames(){
+ const names=[];
+ entries.forEach(e=>{
+  [e.title,...(e.tracks||[]).map(t=>typeof t==='string'?t:t.title)].forEach(text=>featuredArtists(text).forEach(name=>{
+   if(!names.some(x=>x.toLowerCase()===name.toLowerCase()))names.push(name);
+  }));
+ });
+ return names;
+}
+function splitProducerNames(value){
+ return String(value||'').split(/\s*&\s*|\s*,\s*/).map(x=>canonicalArtistName(x.trim().replace(/\s*\((?:YT)\)\s*$/i,'').trim())).filter(x=>x&&!/^unknown$/i.test(x));
+}
+function creditedArtists(value){
+ const text=String(value||'').trim();
+ if(/^kid\s*&\s*eddie$/i.test(text))return ['KiD','Eddie'];
+ if(/^kid\s*&\s*kt007$/i.test(text))return ['KiD','KT007'];
+ return text?[canonicalArtistName(text)]:[];
+}
+function showArtist(name){
+ const matches=[];
+ entries.forEach(e=>{
+  if(e.tracks){
+   e.tracks.forEach(track=>{
+    const t=typeof track==='string'?{title:track,type:'S'}:track;
+    const credited=creditedArtists(t.artist||e.artist);
+    if(credited.some(a=>a.toLowerCase()===name.toLowerCase()))matches.push({entry:e,title:t.title,track:t});
+   });
+  }else if(creditedArtists(e.artist).some(a=>a.toLowerCase()===name.toLowerCase())){
+   matches.push({entry:e,title:e.title,track:null});
+  }
+ });
+ const producedBy=allSongs.filter(e=>splitProducerNames(e.producer).some(a=>a.toLowerCase()===name.toLowerCase()));
+ const isKid=name.toLowerCase()==='kid';
+ const featuredOn=[];
+ entries.forEach(e=>{
+  if(isKid){
+   // KiD's profile lists KiD's own guest appearances on other artists' releases.
+   if(e.type==='F')featuredOn.push({entry:e,title:e.title});
+   return;
+  }
+  if(!creditedArtists(e.artist).some(a=>a.toLowerCase()==='kid'))return;
+  if(featuredArtists(e.title).some(n=>n.toLowerCase()===name.toLowerCase())){
+   featuredOn.push({entry:e,title:e.title});
+  }
+  (e.tracks||[]).forEach(track=>{
+   const trackTitle=typeof track==='string'?track:track.title;
+   if(featuredArtists(trackTitle).some(n=>n.toLowerCase()===name.toLowerCase())){
+    featuredOn.push({entry:e,title:trackTitle});
+   }
+  });
+ });
+ const uniqueFeatured=[];
+ const seenFeatured=new Set();
+ featuredOn.forEach(item=>{const key=songKey(item.title);if(!seenFeatured.has(key)){seenFeatured.add(key);uniqueFeatured.push(item)}});
+ featuredOn.length=0;featuredOn.push(...uniqueFeatured);
+ const panel=document.getElementById('detail-panel');panel.innerHTML='';panel.classList.toggle('kid-profile',isKid);
+ if(isKid){const tag=document.createElement('p');tag.className='profile-tag';tag.textContent='ARTIST · PRODUCER · FOUNDER';panel.append(tag)}
+ const top=document.createElement('div');top.className='detail-top';
+ const heading=document.createElement('h2');heading.textContent=name;
+ const close=document.createElement('button');close.className='detail-close';close.textContent='CLOSE';close.onclick=()=>panel.classList.remove('visible');
+ top.append(heading,close);panel.append(top);
+ const meta=document.createElement('div');meta.className='detail-meta';meta.textContent=isKid?(matches.length+' ARTIST CREDITS · '+producedBy.length+' PRODUCTION CREDITS · '+featuredOn.length+' GUEST APPEARANCES'):(matches.length+' CATALOGUE ENTRIES · '+featuredOn.length+' FEATURES ON KiD RELEASES');panel.append(meta);
+ if(matches.length){
+  const heading=document.createElement('p');heading.className='kicker';heading.textContent=isKid?'MY RELEASES & ALBUM APPEARANCES':'MY CREDITS WITH THIS ARTIST';panel.append(heading);
+  matches.forEach(item=>{const e=item.entry;const line=document.createElement('div');line.className='recent-item';const a=document.createElement('button');a.className='title-link';a.textContent=item.title;a.onclick=()=>showDetail(e);const b=document.createElement('span');b.textContent=item.track?e.title+' · '+e.date+' · SONG ON ALBUM':e.date+' · '+label[e.type];line.append(a,b);panel.append(line)});
+ }
+ if(producedBy.length){
+  const heading=document.createElement('p');heading.className='kicker';heading.textContent='PRODUCTION CREDITS';panel.append(heading);
+  producedBy.forEach(e=>{const line=document.createElement('div');line.className='recent-item';const a=document.createElement('button');a.className='title-link';a.textContent=e.title;a.onclick=()=>showDetail(e);const b=document.createElement('span');b.textContent=e.date+' · PROD. '+e.producer;line.append(a,b);panel.append(line)});
+ }
+ if(featuredOn.length){
+  const heading=document.createElement('p');heading.className='kicker';heading.textContent=isKid?'FEATURES FOR OTHER ARTISTS':'FEATURES ON KiD RELEASES';panel.append(heading);
+  featuredOn.forEach(({entry,title})=>{const line=document.createElement('div');line.className='recent-item';const a=document.createElement('button');a.className='title-link';a.textContent=title;a.onclick=()=>showDetail(entry);const b=document.createElement('span');b.textContent=entry.title===title?entry.date:entry.title+' · '+entry.date;line.append(a,b);panel.append(line)});
+ }
+ if(!matches.length&&!featuredOn.length&&!producedBy.length){const none=document.createElement('p');none.textContent='No catalogue credits found for this artist yet.';panel.append(none)}
+ panel.classList.add('visible');panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 function render(){
  const q=search.value.toLowerCase().trim();
- const filtered=entries.filter(e=>{
-  const matchType=active==='ALL'||(active==='PROJECT'&&(e.type==='M'||e.type==='A'))||e.type===active;
-  const hay=[e.title,e.artist,e.date,label[e.type]].join(' ').toLowerCase();
-  return matchType&&hay.includes(q);
- });
+ const filtered=uniqueSongs(entries.filter(e=>{
+  const matchType=active==='ALL'||(active==='PROJECT'&&(e.type==='M'||e.type==='A'))||(active==='S'&&Array.isArray(e.tracks))||e.type===active;
+  const hay=[e.title,e.artist,e.date,e.producer||'',label[e.type]].join(' ').toLowerCase();
+  const trackMatch=!!q&&Array.isArray(e.tracks)&&e.tracks.some(t=>{const x=typeof t==='string'?t:t.title;return x.toLowerCase().includes(q)||(typeof t!=='string'&&(t.producer||'').toLowerCase().includes(q));});
+  return matchType&&(activeYear==='ALL'||yearOf(e)===activeYear)&&(hay.includes(q)||trackMatch);
+ }));
  list.innerHTML='';
  if(!filtered.length){list.innerHTML='<div class="empty">NO MATCHES FOUND.</div>';return;}
  filtered.forEach(e=>{
   const row=document.createElement(e.tracks?'details':'div');
   if(e.tracks)row.className='project';
-  const entry=document.createElement(e.tracks?'summary':'div');
-  entry.className='entry';
+  const entry=document.createElement(e.tracks?'summary':'div');entry.className='entry';
   const date=document.createElement('div');date.className='date';date.textContent=e.date;
   const info=document.createElement('div');
-  const title=document.createElement('div');title.className='entry-title';title.textContent=e.title+(e.upcoming?' · UPCOMING':'');
-  const artist=document.createElement('div');artist.className='entry-artist';artist.textContent=e.artist;
+  const title=document.createElement('button');title.className='title-link entry-title';title.textContent=e.title+(e.upcoming?' · UPCOMING':'');title.onclick=ev=>{ev.preventDefault();showDetail(e)};
+  const artist=document.createElement('button');artist.className='artist-link';artist.textContent=e.artist;artist.onclick=ev=>{ev.preventDefault();showArtist(e.artist)};
   info.append(title,artist);
+  if(e.producer){const prod=document.createElement('div');prod.className='artist-link';prod.textContent='PROD. '+e.producer;info.append(prod);}
   const tags=document.createElement('div');tags.className='tags';
   const tag=document.createElement('span');tag.className='tag '+(['A','M'].includes(e.type)?'album':'');tag.textContent=label[e.type];tags.append(tag);
   if(e.tracks){const t=document.createElement('span');t.className='tag';t.textContent=e.tracks.length+' TRACKS';tags.append(t);}
   entry.append(date,info,tags);row.append(entry);
-  if(e.tracks){const tracks=document.createElement('div');tracks.className='tracklist';e.tracks.forEach((name,i)=>{const item=document.createElement('div');item.className='track';const b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0')+' / ';item.append(b,document.createTextNode(name));tracks.append(item)});row.append(tracks);}
+  if(e.tracks){
+   const tracks=document.createElement('div');tracks.className='tracklist';
+   const matchingTracks=active==='S'||(q&&e.tracks.some(t=>{const x=typeof t==='string'?t:t.title;return x.toLowerCase().includes(q)||(typeof t!=='string'&&(t.producer||'').toLowerCase().includes(q));}));
+   if(matchingTracks)row.open=true;
+   e.tracks.forEach((track,i)=>{
+    const t=typeof track==='string'?{title:track,type:'S'}:track;
+    if(active==='S'&&t.type!=='S')return;
+    if(q&&matchingTracks&&!t.title.toLowerCase().includes(q)&&!(t.producer||'').toLowerCase().includes(q))return;
+    const item=document.createElement('div');item.className='track';const b=document.createElement('b');b.textContent=String(i+1).padStart(2,'0')+' / ';item.append(b,document.createTextNode(t.title+' ['+(label[t.type||'S'])+']'+(t.producer?' · prod. '+t.producer:'')));tracks.append(item);
+   });row.append(tracks);
+  }
   list.append(row);
  });
 }
 search.addEventListener('input',render);
-document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');btn.classList.add('active');active=btn.dataset.filter;render()}));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelector('.filter.active')?.classList.remove('active');btn.classList.add('active');active=btn.dataset.filter;render()}));
+const years=[...new Set(entries.map(yearOf))].filter(y=>y!=='Unknown').sort();
+const yearWrap=document.getElementById('year-filters');
+['ALL',...years].forEach(y=>{const b=document.createElement('button');b.className='year-btn'+(y==='ALL'?' active':'');b.textContent=y==='ALL'?'ALL YEARS':y;b.onclick=()=>{yearWrap.querySelector('.active')?.classList.remove('active');b.classList.add('active');activeYear=y;render()};yearWrap.append(b)});
+const allSongEntries=()=>{
+ const songs=[];
+ entries.forEach(e=>{
+  if(e.tracks){
+   e.tracks.forEach(t=>{
+    const x=typeof t==='string'?{title:t,type:'S'}:t;
+    songs.push({date:e.date,title:x.title,artist:x.artist||e.artist,type:x.type||'S',producer:x.producer||'',project:e.title});
+   });
+  }else if(!['A','M'].includes(e.type)){
+   songs.push({...e});
+  }
+ });
+ return uniqueSongs(songs);
+};
+const allSongs=allSongEntries();
+document.getElementById('unique-song-total').textContent=allSongs.length;
+const isKiDProducer=producer=>String(producer||'').split(/[&,]/).some(part=>part.trim().toLowerCase()==='kid');
+const countTypes=[['MY SHIT','MS'],['SONGS ON ALBUM','S'],['I PRODUCED','PROD'],['FEATURES','F'],['PROJECTS','PROJECT']];
+const breakdown=document.getElementById('credit-breakdown');
+countTypes.forEach(([name,type])=>{
+ const count=type==='PROJECT'
+  ?entries.filter(e=>['A','M'].includes(e.type)).length
+  :type==='PROD'
+   ?uniqueSongs(allSongs.filter(e=>isKiDProducer(e.producer))).length
+   :uniqueSongs(allSongs.filter(e=>e.type===type)).length;
+ const card=document.createElement('div');card.className='extra-card';const n=document.createElement('strong');n.textContent=count;const s=document.createElement('small');s.textContent=name;card.append(n,s);breakdown.append(card)
+});
+const artists=[...new Set([...entries.flatMap(e=>creditedArtists(e.artist)),...entries.flatMap(e=>(e.tracks||[]).flatMap(t=>typeof t==='string'?[]:creditedArtists(t.artist))),...entries.flatMap(e=>splitProducerNames(e.producer)),...allSongs.flatMap(e=>splitProducerNames(e.producer)),...allFeaturedNames()].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+const artistIndex=document.getElementById('artist-index');
+artists.forEach(name=>{const b=document.createElement('button');b.className='filter';b.textContent=name;b.onclick=()=>showArtist(name);artistIndex.append(b)});
+const production=document.getElementById('production-list');
+uniqueSongs(allSongs.filter(e=>isKiDProducer(e.producer))).forEach(e=>{
+ const line=document.createElement('div');line.className='entry';
+ const d=document.createElement('div');d.className='date';d.textContent=e.date;
+ const info=document.createElement('div');
+ const t=document.createElement('button');t.className='title-link entry-title';t.textContent=e.title;t.onclick=()=>showDetail(e);
+ const a=document.createElement('div');a.className='entry-artist';a.textContent=(e.artist||'KiD')+(e.project?' · '+e.project:'');
+ info.append(t,a);
+ const tag=document.createElement('span');tag.className='tag';tag.textContent='PROD. '+e.producer;
+ line.append(d,info,tag);production.append(line)
+});
+// Collaboration network: count every unique song, including album tracks,
+// and include credited artists and producers on each track.
+const collabCounts=new Map();
+allSongs.forEach(song=>{
+ const names=new Set([
+  ...creditedArtists(song.artist),
+  ...featuredArtists(song.title),
+  ...splitProducerNames(song.producer)
+ ]);
+ names.forEach(name=>{
+  name=String(name||'').trim();
+  if(!name||name.toLowerCase()==='kid'||/^unknown$/i.test(name))return;
+  collabCounts.set(name,(collabCounts.get(name)||0)+1);
+ });
+});
+const network=document.getElementById('collaboration-network');
+[...collabCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).forEach(([name,count])=>{
+ const b=document.createElement('button');b.className='network-card';
+ const strong=document.createElement('strong');strong.textContent=name;
+ const small=document.createElement('small');small.textContent=count+' catalogue connection'+(count===1?'':'s');
+ b.append(strong,small);b.onclick=()=>showArtist(name);network.append(b);
+});
+// Producer rankings count unique songs with each named producer credit.
+const producerCounts=new Map();
+allSongs.forEach(song=>{
+ splitProducerNames(song.producer).forEach(name=>{
+  if(!name||/^unknown$/i.test(name))return;
+  producerCounts.set(name,(producerCounts.get(name)||0)+1);
+ });
+});
+const producerRankings=document.getElementById('producer-rankings');
+const rankedProducers=[...producerCounts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+const maxProducerCount=rankedProducers.length?rankedProducers[0][1]:1;
+rankedProducers.forEach(([name,count],i)=>{
+ const row=document.createElement('div');row.className='rank-row';
+ const num=document.createElement('span');num.className='rank-num';num.textContent=String(i+1).padStart(2,'0');
+ const label=document.createElement('span');label.className='rank-name';label.textContent=name;
+ const track=document.createElement('div');track.className='rank-track';const fill=document.createElement('div');fill.className='rank-fill';fill.style.width=(count/maxProducerCount*100)+'%';track.append(fill);
+ const total=document.createElement('span');total.className='rank-count';total.textContent=count;
+ row.append(num,label,track,total);producerRankings.append(row);
+});
+const recent=[...uniqueSongs([...allSongs].sort((a,b)=>dateKey(b)-dateKey(a)))].slice(0,5);
+const recentList=document.getElementById('recent-list');
+recent.forEach(e=>{const line=document.createElement('div');line.className='recent-item';const t=document.createElement('button');t.className='title-link';t.textContent=e.title;t.onclick=()=>showDetail(e);const d=document.createElement('span');d.textContent=e.date+' · '+label[e.type];line.append(t,d);recentList.append(line)});
+// Discography map: year-by-year catalogue activity, with each year linking to its filter.
+const discographyMap=document.getElementById('discography-map');
+const yearCounts=years.map(y=>({year:y,count:uniqueSongs(allSongs.filter(e=>yearOf(e)===y)).length}));
+const maxYearCount=Math.max(1,...yearCounts.map(x=>x.count));
+yearCounts.forEach(({year,count})=>{
+ const b=document.createElement('button');b.className='map-year';
+ const y=document.createElement('strong');y.textContent=year;
+ const small=document.createElement('small');small.textContent=count+' UNIQUE CATALOGUE ENTRIES';
+ const bar=document.createElement('div');bar.className='map-bar';const fill=document.createElement('span');fill.style.width=(count/maxYearCount*100)+'%';bar.append(fill);
+ b.append(y,small,bar);b.onclick=()=>{activeYear=year;yearWrap.querySelector('.active')?.classList.remove('active');const yearButton=[...yearWrap.children].find(x=>x.textContent===year);if(yearButton)yearButton.classList.add('active');active='ALL';document.querySelectorAll('#filters .filter').forEach(x=>x.classList.toggle('active',x.dataset.filter==='ALL'));render();document.getElementById('catalogue').scrollIntoView({behavior:'smooth'});};
+ discographyMap.append(b);
+});
+const timeline=document.getElementById('timeline-list');
+years.forEach(y=>{const heading=document.createElement('div');heading.className='timeline-year';heading.textContent=y;timeline.append(heading);
+ uniqueSongs(allSongs.filter(e=>yearOf(e)===y)).sort((a,b)=>dateKey(a)-dateKey(b)).forEach(e=>{const item=document.createElement('div');item.className='timeline-item';const b=document.createElement('b');b.textContent=e.title;item.append(b,document.createTextNode(' — '+e.artist+' · '+e.date));timeline.append(item)});
+});
+document.getElementById('random-entry').onclick=()=>{const e=entries[Math.floor(Math.random()*entries.length)];showDetail(e)};
+document.getElementById('show-recent').onclick=()=>document.getElementById('recent-list').scrollIntoView({behavior:'smooth'});
 render();
 </script>
 </body>
