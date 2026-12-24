@@ -255,7 +255,8 @@ const entries = [
 {date:"14.10.26",title:"My_Trademark (feat. KiD, Voor Beta, Direct, Solace, Riverlay, Sethoronni & Giwol)",artist:"Pegasus Records",type:"F",producer:"Unknown",links:{"BandLab": "https://www.bandlab.com/post/82eea2e9-ebef-4445-9d1a-908dbf02d49d"}},
 {date:"20.11.26",title:"Bring Me In",artist:"UNKN0WN",type:"P",producer:"KiD",links:{"YouTube": "https://youtu.be/jqPicuGhsEk"}},
 {date:"13.12.26",title:"Wanna Be Rapper",artist:"KiD",type:"MS",producer:"KiD"},
-{date:"14.01.27",title:"How We Do It (Feat. KiD)",artist:"Supreme Assassin",type:"F",producer:"KiD",upcoming:true}
+{date:"14.01.27",title:"How We Do It (Feat. KiD)",artist:"Supreme Assassin",type:"F",producer:"KiD",upcoming:true},
+{date:"25.12.26",title:"DEViL iN FLESH (Eddie Guterrez Remix)",artist:"KiD",type:"MS",producer:"Eddie Guterrez"}
 ];
 const label={F:"FEATURE",P:"I PRODUCED",MS:"MY SHIT",M:"MIXTAPE",A:"ALBUM",S:"SONG ON ALBUM"};
 // Treat case/punctuation and featured-artist suffix differences as the same song title.
@@ -298,7 +299,7 @@ function showDetail(e){
  if(e.links&&Object.keys(e.links).length){
   const links=document.createElement('div');links.className='release-links';
   Object.entries(e.links).forEach(([platform,url])=>{
-   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='OPEN '+platform.toUpperCase();links.append(a);
+   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=platform==='Buy Physical'?'Buy Physical':'OPEN '+platform.toUpperCase();links.append(a);
   });
   panel.append(links);
  }
